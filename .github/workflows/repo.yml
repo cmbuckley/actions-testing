@@ -1,0 +1,11 @@
+name: Repo Dispatch
+on:
+  repository_dispatch:
+    types: [test]
+
+jobs:
+  test:
+    uses: cmbuckley/actions-testing/.github/workflows/call.yml@main
+    with: 
+      status: success
+    secrets: inherit
