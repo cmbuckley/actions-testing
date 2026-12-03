@@ -1,5 +1,7 @@
 name: Repo Dispatch
 on:
+  push:
+    branches: repo-dispatch
   repository_dispatch:
     types: [test]
 
