@@ -23,7 +23,12 @@ jobs:
       preview: ${{ steps.get-text.outputs.preview }}
     steps:
       - name: Event debug
-        run: echo "${{ toJSON(github.event) }}"
+        run: |
+          echo ${{ github.event_name }}
+          echo ${{ github.event_path }}
+          echo ${{ github.repository }}
+          echo ${{ github.workflow_ref }}
+          echo "${{ toJSON(github.event) }}"
   
       - name: Get comment text
         id: get-text
