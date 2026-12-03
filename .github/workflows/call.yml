@@ -22,6 +22,9 @@ jobs:
       title: ${{ steps.get-text.outputs.title }}
       preview: ${{ steps.get-text.outputs.preview }}
     steps:
+      - name: Event debug
+        run: echo "${{ toJSON(github.event) }}"
+  
       - name: Get comment text
         id: get-text
         uses: actions/github-script@v7
